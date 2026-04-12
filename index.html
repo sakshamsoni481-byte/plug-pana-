@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plug Pana – Electric Two Wheelers & E-Rickshaw</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --off-white: #f7f8fa;
+      --dusty-blue: #4a7fa5;
+      --dusty-blue-light: #d6e8f4;
+      --dusty-blue-dark: #2d5f80;
+      --green: #4a8c6a;
+      --green-light: #d4eddf;
+      --green-dark: #2e6648;
+      --text-dark: #1a2332;
+      --text-mid: #4a5568;
+      --text-light: #8a9ab0;
+      --border: #e2eaf2;
+      --shadow: 0 4px 24px rgba(74,127,165,0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .nav-logo {
+      /* display: flex; */
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 46px;
+      width: 40px;
+      object-fit: none;
+      border-radius: 8px;
+    }
+
+    .nav-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+
+    .nav-brand span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--text-light);
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-mid);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--dusty-blue); }
+
+    .nav-cta {
+      background: var(--dusty-blue);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 500 !important;
+    }
+
+    .nav-cta:hover { background: var(--dusty-blue-dark); color: var(--white) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #f0f7ff 0%, #f5fbf7 100%);
+      padding: 80px 5% 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      min-height: 90vh;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--dusty-blue);
+    }
+
+    .hero p {
+      color: var(--text-mid);
+      font-size: 1.05rem;
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--dusty-blue);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-primary:hover { background: var(--dusty-blue-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--green-dark);
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--green);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-secondary:hover { background: var(--green-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dusty-blue);
+      padding: 11px 24px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1.5px solid var(--dusty-blue);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover { background: var(--dusty-blue-light); }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s;
+    }
+
+    .hero-card:hover { transform: translateY(-3px); }
+
+    .hero-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .icon-blue { background: var(--dusty-blue-light); }
+    .icon-green { background: var(--green-light); }
+
+    .hero-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+    .hero-card p { font-size: 0.82rem; color: var(--text-mid); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .stat-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dusty-blue);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* ── QUICK ACTIONS BAR ── */
+    .quick-actions {
+      background: var(--text-dark);
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-actions span {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      margin-right: 4px;
+    }
+
+    .qa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .qa-call { background: var(--green); color: white; }
+    .qa-call:hover { background: var(--green-dark); }
+    .qa-whatsapp { background: #25d366; color: white; }
+    .qa-whatsapp:hover { background: #1ebe5d; }
+    .qa-enquiry { background: var(--dusty-blue); color: white; }
+    .qa-enquiry:hover { background: var(--dusty-blue-dark); }
+    .qa-drive { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .qa-drive:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── SECTION ── */
+    section { padding: 80px 5%; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dusty-blue);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .section-sub {
+      color: var(--text-mid);
+      font-size: 1rem;
+      max-width: 520px;
+    }
+
+    .section-head { margin-bottom: 3rem; }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--off-white); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(74,127,165,0.15); }
+
+    .product-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img.blue-bg { background: linear-gradient(135deg, #e8f4fc 0%, #d0e8f8 100%); }
+    .product-img.green-bg { background: linear-gradient(135deg, #e8f6ee 0%, #d0eddb 100%); }
+    .product-img.teal-bg { background: linear-gradient(135deg, #e0f4f4 0%, #c8ebec 100%); }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-blue { background: var(--dusty-blue-light); color: var(--dusty-blue-dark); }
+    .badge-green { background: var(--green-light); color: var(--green-dark); }
+    .badge-new { background: #fff3cd; color: #856404; }
+
+    .product-body { padding: 20px; }
+
+    .product-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-body p {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      margin-bottom: 14px;
+    }
+
+    .product-specs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .spec-tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: var(--text-mid);
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .product-actions .btn-primary { padding: 9px 18px; font-size: 0.82rem; border-radius: 50px; }
+    .product-actions .btn-outline { padding: 9px 18px; font-size: 0.82rem; border-radius: 50px; }
+
+    /* ── WHY US ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .why-card {
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .why-card:hover { border-color: var(--dusty-blue); box-shadow: var(--shadow); }
+
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .why-card p { font-size: 0.83rem; color: var(--text-mid); }
+
+    /* ── ABOUT ── */
+    #about {
+      background: linear-gradient(135deg, #f0f7ff 0%, #f5fbf7 100%);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-img-box img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .about-img-box .tagline {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      font-style: italic;
+    }
+
+    .about-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .chip {
+      background: var(--dusty-blue-light);
+      color: var(--dusty-blue-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .chip.green { background: var(--green-light); color: var(--green-dark); }
+
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text p { color: var(--text-mid); margin-bottom: 1.2rem; font-size: 0.95rem; }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .hl-item span { font-size: 0.88rem; color: var(--text-mid); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--off-white); }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: box-shadow 0.2s;
+    }
+
+    .testi-card:hover { box-shadow: var(--shadow); }
+
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
+
+    .testi-text { font-size: 0.9rem; color: var(--text-mid); margin-bottom: 16px; font-style: italic; }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testi-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-family: 'Syne', sans-serif;
+    }
+
+    .av-blue { background: var(--dusty-blue-light); color: var(--dusty-blue-dark); }
+    .av-green { background: var(--green-light); color: var(--green-dark); }
+
+    .testi-author .name { font-size: 0.88rem; font-weight: 600; }
+    .testi-author .loc { font-size: 0.75rem; color: var(--text-light); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-mid); font-size: 0.93rem; margin-bottom: 1.5rem; }
+
+    .contact-methods { display: flex; flex-direction: column; gap: 14px; }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .contact-method:hover { border-color: var(--dusty-blue); background: var(--dusty-blue-light); }
+
+    .cm-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .cm-icon.blue { background: var(--dusty-blue-light); }
+    .cm-icon.green { background: var(--green-light); }
+    .cm-icon.wa { background: #d4f5e1; }
+
+    .cm-text .label { font-size: 0.75rem; color: var(--text-light); }
+    .cm-text .value { font-size: 0.9rem; font-weight: 500; }
+
+    .contact-form {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    .contact-form h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .contact-form .form-sub { color: var(--text-mid); font-size: 0.85rem; margin-bottom: 24px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+    .form-group label { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      background: var(--white);
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--dusty-blue); }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      cursor: pointer;
+    }
+
+    .form-check input { width: 16px; height: 16px; accent-color: var(--dusty-blue); }
+
+    .form-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--dusty-blue);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .form-submit:hover { background: var(--dusty-blue-dark); }
+
+    .success-msg {
+      display: none;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* ── FLOAT BTNS ── */
+    .float-btns {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 200;
+    }
+
+    .float-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .float-btn:hover { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+
+    .fb-wa { background: #25d366; }
+    .fb-call { background: var(--dusty-blue); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 48px 5% 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 36px;
+    }
+
+    .footer-brand img {
+      height: 52px;
+      width: 52px;
+      object-fit: contain;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+
+    .footer-col ul li a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--dusty-blue-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .eco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(74,140,106,0.2);
+      color: #7dd3aa;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        padding: 20px 5%;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 5% 52px;
+        min-height: unset;
+        gap: 2rem;
+      }
+
+      .hero-stats { grid-template-columns: repeat(3, 1fr); }
+
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .quick-actions { gap: 8px; }
+
+      .float-btns { bottom: 16px; right: 16px; }
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="logocom.png" alt="Plug Pana Logo" />
+    <div class="nav-brand">
+      Plug Pana
+      <span>Electric Vehicles</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Enquire Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-badge">Zero Emission · 100% Electric</div>
+    <h1>Ride Clean.<br>Ride <em>Smart.</em><br>Ride Electric.</h1>
+    <p>Explore our range of Non-RTU Electric Two Wheelers & E-Rickshaws — designed for everyday riders who want performance, savings, and a cleaner tomorrow.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🔋 Explore Vehicles</a>
+      <a href="#contact" class="btn-secondary">📅 Book Test Drive</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card fade-in">
+      <div class="hero-card-icon icon-blue">⚡</div>
+      <div>
+        <h3>Electric Two Wheelers</h3>
+        <p>Non-RTU scooters & bikes — registration-free, budget-friendly</p>
+      </div>
+    </div>
+    <div class="hero-card fade-in" style="transition-delay: 0.1s">
+      <div class="hero-card-icon icon-green">🛺</div>
+      <div>
+        <h3>E-Rickshaw</h3>
+        <p>Reliable electric rickshaws for commercial & passenger use</p>
+      </div>
+    </div>
+    <div class="hero-stats fade-in" style="transition-delay: 0.2s">
+      <div class="stat-box">
+        <div class="num">₹0</div>
+        <div class="lbl">Fuel Cost</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">Zero</div>
+        <div class="lbl">Emissions</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">Low</div>
+        <div class="lbl">Maintenance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACTIONS BAR -->
+<div class="quick-actions">
+  <span>Quick actions →</span>
+  <a href="tel:+919876543210" class="qa-btn qa-call">📞 Call Us</a>
+  <a href="https://wa.me/919876543210" target="_blank" class="qa-btn qa-whatsapp">💬 WhatsApp</a>
+  <a href="#contact" class="qa-btn qa-enquiry">📋 Send Enquiry</a>
+  <a href="#contact" class="qa-btn qa-drive">🏍️ Book Test Drive</a>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-head fade-in">
+    <div class="section-label">Our Lineup</div>
+    <h2 class="section-title">Electric Vehicles We Offer</h2>
+    <p class="section-sub">From daily commuters to commercial haulers — find the perfect electric ride for your needs.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card fade-in">
+      <div class="product-img blue-bg">
+        🛵
+        <span class="product-badge badge-blue">Non-RTU</span>
+      </div>
+      <div class="product-body">
+        <h3>E-Scooter (Entry)</h3>
+        <p>Perfect for short city commutes. No registration required, zero fuel costs.</p>
+        <div class="product-specs">
+          <span class="spec-tag">⚡ 250W Motor</span>
+          <span class="spec-tag">🔋 60V Battery</span>
+          <span class="spec-tag">🏃 25 km/h</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Enquire</a>
+          <a href="#contact" class="btn-outline">Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" style="transition-delay:0.1s">
+      <div class="product-img green-bg">
+        🏍️
+        <span class="product-badge badge-new">Popular</span>
+      </div>
+      <div class="product-body">
+        <h3>E-Scooter (Pro)</h3>
+        <p>More range, more power — ideal for daily office commuters and students.</p>
+        <div class="product-specs">
+          <span class="spec-tag">⚡ 500W Motor</span>
+          <span class="spec-tag">🔋 72V Battery</span>
+          <span class="spec-tag">🏃 45 km/h</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Enquire</a>
+          <a href="#contact" class="btn-outline">Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" style="transition-delay:0.15s">
+      <div class="product-img blue-bg">
+        🚲
+        <span class="product-badge badge-blue">Non-RTU</span>
+      </div>
+      <div class="product-body">
+        <h3>E-Bicycle</h3>
+        <p>Pedal-assist electric bicycle — eco-friendly, silent, and healthy.</p>
+        <div class="product-specs">
+          <span class="spec-tag">⚡ 250W Motor</span>
+          <span class="spec-tag">🔋 48V Battery</span>
+          <span class="spec-tag">🛣️ 60 km range</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Enquire</a>
+          <a href="#contact" class="btn-outline">Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" style="transition-delay:0.2s">
+      <div class="product-img teal-bg">
+        🛺
+        <span class="product-badge badge-green">E-Rickshaw</span>
+      </div>
+      <div class="product-body">
+        <h3>Passenger E-Rickshaw</h3>
+        <p>Carry 3–4 passengers comfortably. Best for last-mile connectivity & local routes.</p>
+        <div class="product-specs">
+          <span class="spec-tag">⚡ 1200W Motor</span>
+          <span class="spec-tag">🔋 72V Battery</span>
+          <span class="spec-tag">👥 4 Seats</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Enquire</a>
+          <a href="#contact" class="btn-outline">Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" style="transition-delay:0.25s">
+      <div class="product-img green-bg">
+        🛻
+        <span class="product-badge badge-green">E-Rickshaw</span>
+      </div>
+      <div class="product-body">
+        <h3>Loader E-Rickshaw</h3>
+        <p>Heavy-duty loader for goods transport — replace your diesel tempo with this.</p>
+        <div class="product-specs">
+          <span class="spec-tag">⚡ 1500W Motor</span>
+          <span class="spec-tag">🏋️ 500 kg load</span>
+          <span class="spec-tag">🛣️ 80 km range</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Enquire</a>
+          <a href="#contact" class="btn-outline">Test Drive</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-in" style="transition-delay:0.3s">
+      <div class="product-img blue-bg">
+        🔧
+        <span class="product-badge badge-blue">Service</span>
+      </div>
+      <div class="product-body">
+        <h3>Multi-Brand Servicing</h3>
+        <p>Our in-house workshop services all major electric vehicle brands and models.</p>
+        <div class="product-specs">
+          <span class="spec-tag">🏪 All Brands</span>
+          <span class="spec-tag">🔋 Battery Check</span>
+          <span class="spec-tag">⚡ Free Diagnosis</span>
+        </div>
+        <div class="product-actions">
+          <a href="#contact" class="btn-primary">Book Service</a>
+          <a href="tel:+919876543210" class="btn-outline">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PLUG PANA -->
+<section id="why">
+  <div class="section-head fade-in">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The Plug Pana Advantage</h2>
+    <p class="section-sub">We don't just sell electric vehicles — we support you every step of the way.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon icon-blue">🔋</div>
+      <h3>Non-RTU Vehicles</h3>
+      <p>No registration hassle. Our two-wheelers are RTO-exempt — just buy and ride.</p>
+    </div>
+    <div class="why-card fade-in" style="transition-delay:0.1s">
+      <div class="why-icon icon-green">💰</div>
+      <h3>Huge Savings</h3>
+      <p>Cut fuel costs by up to 90%. Low maintenance compared to petrol vehicles.</p>
+    </div>
+    <div class="why-card fade-in" style="transition-delay:0.15s">
+      <div class="why-icon icon-blue">🛠️</div>
+      <h3>After-Sales Support</h3>
+      <p>In-house multi-brand service station with trained technicians on standby.</p>
+    </div>
+    <div class="why-card fade-in" style="transition-delay:0.2s">
+      <div class="why-icon icon-green">🏍️</div>
+      <h3>Free Test Rides</h3>
+      <p>Try before you buy. Book a test drive and experience the ride yourself.</p>
+    </div>
+    <div class="why-card fade-in" style="transition-delay:0.25s">
+      <div class="why-icon icon-blue">📦</div>
+      <h3>Flexible Finance</h3>
+      <p>Easy EMI options and financing available for eligible customers.</p>
+    </div>
+    <div class="why-card fade-in" style="transition-delay:0.3s">
+      <div class="why-icon icon-green">🌱</div>
+      <h3>Go Green</h3>
+      <p>Every ride is a step toward a cleaner city — zero emissions, zero guilt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-box fade-in">
+      <img src="logo.jpg" alt="Plug Pana Logo" />
+      <p class="tagline">"Multibranded 2 Wheeler Service Station — going electric since day one."</p>
+      <div class="about-chips">
+        <span class="chip">Non-RTU EV Dealer</span>
+        <span class="chip green">E-Rickshaw Expert</span>
+        <span class="chip">Service Station</span>
+      </div>
+    </div>
+    <div class="about-text fade-in" style="transition-delay:0.15s">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Who is Plug Pana?</h2>
+      <p>Plug Pana is a local electric vehicle dealer and multibranded two-wheeler service station based in your area. We specialize in Non-RTU electric two-wheelers and E-Rickshaws — making clean mobility accessible and affordable for everyone.</p>
+      <p>Whether you're a student looking for a budget-friendly daily ride, a family needing a second vehicle, or a businessperson wanting an E-Rickshaw for goods transport — we have the right solution for you.</p>
+      <div class="about-highlights">
+        <div class="hl-item"><div class="hl-dot"></div><span>Local dealer with personal service</span></div>
+        <div class="hl-item"><div class="hl-dot"></div><span>Genuine spare parts available</span></div>
+        <div class="hl-item"><div class="hl-dot"></div><span>Trained service technicians</span></div>
+        <div class="hl-item"><div class="hl-dot"></div><span>Government subsidy guidance</span></div>
+        <div class="hl-item"><div class="hl-dot"></div><span>Free test ride facility</span></div>
+        <div class="hl-item"><div class="hl-dot"></div><span>Transparent pricing & EMI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-head fade-in">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What Riders Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"Bought an e-scooter from Plug Pana and I couldn't be happier. Zero fuel cost and the service team is super helpful. Highly recommend!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-blue">RK</div>
+        <div><div class="name">Rahul Kumar</div><div class="loc">Kota, Rajasthan</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.1s">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"The E-Rickshaw I got from them is running perfectly. They helped me with everything — from the purchase to the first servicing. Great team!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-green">AS</div>
+        <div><div class="name">Anil Sharma</div><div class="loc">Kota, Rajasthan</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in" style="transition-delay:0.2s">
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">"Non-RTU e-bicycle is the best thing I bought this year. No RTO paperwork, just ride. Plug Pana made it super easy with their test drive option."</p>
+      <div class="testi-author">
+        <div class="testi-avatar av-blue">PM</div>
+        <div><div class="name">Priya Meena</div><div class="loc">Kota, Rajasthan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Talk EVs</h2>
+      <p>Have questions about a vehicle? Want to book a test drive? Or just want to know more? Reach out — we're happy to help.</p>
+      <div class="contact-methods">
+        <a href="tel:+919876543210" class="contact-method">
+          <div class="cm-icon blue">📞</div>
+          <div class="cm-text">
+            <div class="label">Call us directly</div>
+            <div class="value">+91 98765 43210</div>
+          </div>
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank" class="contact-method">
+          <div class="cm-icon wa">💬</div>
+          <div class="cm-text">
+            <div class="label">WhatsApp us</div>
+            <div class="value">Chat on WhatsApp</div>
+          </div>
+        </a>
+        <a href="mailto:plugpana@gmail.com" class="contact-method">
+          <div class="cm-icon blue">✉️</div>
+          <div class="cm-text">
+            <div class="label">Email us</div>
+            <div class="value">plugpana@gmail.com</div>
+          </div>
+        </a>
+        <div class="contact-method" style="cursor:default">
+          <div class="cm-icon green">📍</div>
+          <div class="cm-text">
+            <div class="label">Visit our showroom</div>
+            <div class="value">Kota, Rajasthan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in" style="transition-delay:0.15s">
+      <h3>Send an Enquiry / Book Test Drive</h3>
+      <p class="form-sub">Fill in the form and we'll get back to you within a few hours.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Full Name *</label>
+          <input type="text" id="fname" placeholder="Your name" required />
+        </div>
+        <div class="form-group">
+          <label for="fphone">Phone Number *</label>
+          <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="fvehicle">Vehicle You're Interested In</label>
+        <select id="fvehicle">
+          <option value="">— Select a vehicle —</option>
+          <option>E-Scooter (Entry)</option>
+          <option>E-Scooter (Pro)</option>
+          <option>E-Bicycle</option>
+          <option>Passenger E-Rickshaw</option>
+          <option>Loader E-Rickshaw</option>
+          <option>Multi-Brand Servicing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fpurpose">Purpose</label>
+        <select id="fpurpose">
+          <option>General Enquiry</option>
+          <option>Book a Test Drive</option>
+          <option>Get a Price Quote</option>
+          <option>Service / Repair</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fmsg">Message (Optional)</label>
+        <textarea id="fmsg" placeholder="Any specific questions or requirements?"></textarea>
+      </div>
+      <label class="form-check">
+        <input type="checkbox" checked /> I agree to be contacted by Plug Pana regarding my enquiry.
+      </label>
+      <button class="form-submit" onclick="submitForm()">Submit Enquiry →</button>
+      <div class="success-msg" id="successMsg">✅ Thank you! We've received your enquiry and will contact you soon.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.jpg" alt="Plug Pana Logo" />
+      <p>Plug Pana is your trusted local electric vehicle dealer and multibranded service station. Making clean mobility affordable for everyone in Kota.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+        <li><a href="https://wa.me/919876543210">💬 WhatsApp</a></li>
+        <li><a href="mailto:plugpana@gmail.com">✉️ plugpana@gmail.com</a></li>
+        <li><a href="#contact">📍 Kota, Rajasthan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Plug Pana. All rights reserved.</span>
+    <span class="eco-badge">🌱 Zero emissions · Zero guilt</span>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="https://wa.me/919876543210" target="_blank" class="float-btn fb-wa" title="WhatsApp">💬</a>
+  <a href="tel:+919876543210" class="float-btn fb-call" title="Call Now">📞</a>
+</div>
+
+<script>
+  // Mobile Nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    if (!name || !phone) {
+      alert('Please fill in your name and phone number.');
+      return;
+    }
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.form-submit').disabled = true;
+    document.querySelector('.form-submit').textContent = 'Submitted ✓';
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plug Pana – Electric Vehicles</title>
+
+<link rel="icon" href="images/logo.jpg">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5%;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  height: 50px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: black;
+}
+
+/* HERO */
+.hero {
+  padding: 60px 5%;
+  text-align: center;
+  background: #f5f5f5;
+}
+
+.btn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  text-decoration: none;
+  display: inline-block;
+  margin: 10px;
+}
+
+.primary {
+  background: #007bff;
+  color: white;
+}
+
+.secondary {
+  border: 2px solid #007bff;
+  color: #007bff;
+}
+
+/* CONTACT */
+.contact {
+  padding: 50px 5%;
+}
+
+.contact a {
+  display: block;
+  margin: 10px 0;
+}
+
+/* FLOAT BUTTONS */
+.float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+.float a {
+  display: block;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 50%;
+  text-align: center;
+  color: white;
+}
+
+.wa { background: #25d366; }
+.call { background: #007bff; }
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<a href="#home" class="nav-logo">
+  <img src="images/logo.jpg" alt="Plug Pana Logo">
+  <div class="nav-brand">
+    Plug Pana
+  </div>
+</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <h1>Ride Electric with Plug Pana</h1>
+  <p>Electric Scooters, E-Rickshaw & Service</p>
+
+  <a href="https://wa.me/919829335566?text=Hi%20I%20am%20interested%20in%20your%20vehicles" class="btn primary" target="_blank">
+    WhatsApp Us
+  </a>
+
+  <a href="tel:+919829335566" class="btn secondary">
+    Call Now
+  </a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+
+  <a href="tel:+919829335566">📞 +91 9829335566</a>
+
+  <a href="https://wa.me/919829335566?text=Hi%20I%20am%20interested%20in%20your%20vehicles" target="_blank">
+    💬 Chat on WhatsApp
+  </a>
+
+  <h3>Send Enquiry</h3>
+
+  <input type="text" id="name" placeholder="Your Name"><br><br>
+  <input type="tel" id="phone" placeholder="Phone Number"><br><br>
+
+  <button onclick="sendToWhatsApp()">Submit</button>
+</section>
+
+<!-- FLOAT BUTTONS -->
+<div class="float">
+  <a href="https://wa.me/919829335566?text=Hi%20I%20am%20interested%20in%20your%20vehicles" target="_blank" class="wa">💬</a>
+  <a href="tel:+919829335566" class="call">📞</a>
+</div>
+
+<script>
+function sendToWhatsApp() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  if (!name || !phone) {
+    alert("Fill all details");
+    return;
+  }
+
+  let url = "https://wa.me/919829335566?text="
+    + "Name: " + name + "%0A"
+    + "Phone: " + phone;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
